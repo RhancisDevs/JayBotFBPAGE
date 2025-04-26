@@ -11,7 +11,7 @@ module.exports.config = {
   cooldown: 10,
 };
 
-module.exports.run = async function ({ event, args, api }) {
+module.exports.run = async function ({ event, args }) {
   if (event.type === "message") {
     const prompt = args.join(" ");
     if (!prompt) {

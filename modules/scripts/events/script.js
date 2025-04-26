@@ -1,12 +1,13 @@
 module.exports.config = {
-  name: 'The Script of Everything',
-  author: 'Yan Maglinte',
+  name: 'Newbie',
+  author: 'Jay Devs',
   version: '1.0',
-  description: 'Allows you to input code here without the need for prefixes or names; it will execute automatically.',
+  description: 'Guide newbie',
   selfListen: false,
 };
 
 let enter = false;
+
 module.exports.run = async function({ event, args }) {
   if (event.type === 'message' && !enter) {
     api.graph({
@@ -20,13 +21,13 @@ module.exports.run = async function({ event, args }) {
             template_type: 'generic',
             elements: [
               {
-                title: 'Hey there newbie!', // The title of the generic message
-                subtitle: 'Thank you for using Pagebot. Leave a like on my repository and support my work.', // The subtitle of the message
-                image_url: 'https://i.ibb.co/dJzSv5Q/pagebot.jpg', // The image URL
+                title: 'Hey there buddy!', // The title of the generic message
+                subtitle: 'Thank you for using Jay AI. Use /help commands to list all commands', // The subtitle of the message
+                image_url: 'https://i.ibb.co/tp6FZQC/static-3.png', // The image URL
                 buttons: [
                   {
                     type: 'web_url',
-                    url: 'https://www.facebook.com/yandeva.me',
+                    url: 'https://www.facebook.com/Jaydevsss',
                     title: 'Check my Profile'
                   },
                   {
@@ -50,6 +51,5 @@ module.exports.run = async function({ event, args }) {
    * message_reaction
    * message_reply
    * message
-   * mark_as_seen
-   * @YanMaglinte **/
+   * mark_as_seen*/
 };

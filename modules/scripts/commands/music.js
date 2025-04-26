@@ -1,0 +1,85 @@
+const fs = require("fs");
+const path = require("path");
+const axios = require("axios");
+const ytSearch = require("yt-search");
+
+
+module.exports.config = {
+  name: "music",
+  version: "1.0",
+  author: "Jay Devs",
+  description: "Play music from YouTube",
+  category: "Utility",
+  cooldowns: 30,
+  usePrefix: false,
+  adminOnly: false
+};
+
+module.exports.run = async function ({ event, args, api }) {
+  const text = args.join(" ");
+
+  if (!text) {
+    api.sendMessage(
+      "⚠️ Please provide the title or name of the music.",
+      event.sender.id
+    );
+    return;
+  }
+
+  api.sendMessage(`🔍 Searching for "${text}"...`, event.sender.id);
+
+  try {
+    const result = await ytSearch(text);
+
+    if (!result || !result.videos.length) {
+      api.sendMessage(
+        "Error: No music found with the provided title.",
+        event.sender.id
+      );
+      return;
+    }
+
+    const video = result.videos[0].videoId;
+    const link = `https://youtu.be/${video}`;
+
+    const ytdlResponse = await axios.get(`https://yt-video-production.up.railway.app/ytdl?url=${link}`);
+    console.log(ytdlResponse.data);
+
+    const audioUrl = ytdlResponse.data.audio;
+
+    if (!audioUrl) {
+      api.sendMessage(
+        "Error: No music found in your provided title.",
+        event.sender.id
+      );
+      return;
+    }
+
+    const tempFilePath = path.join(__dirname, "audio.mp3");
+
+    const writer = fs.createWriteStream(tempFilePath);
+    const response = await axios.get(audioUrl, { responseType: 'stream' });
+
+    response.data.pipe(writer);
+
+    writer.on('finish', () => {
+      api.sendAttachment("file", tempFilePath, event.sender.id);
+      fs.unlinkSync(tempFilePath);
+      console.log("Sent Successfully!");
+    });
+
+    writer.on('error', (err) => {
+      console.error("[ERROR]", err);
+      api.sendMessage(
+        "Error: An unexpected error occurred during the file download." ,
+        event.sender.id
+      );
+    });
+  } catch (error) {
+    console.error("[ERROR]", error);
+    api.sendMessage(
+      "Error: An unexpected error occurred during the process.",
+      event.sender.id
+    );
+  }
+};

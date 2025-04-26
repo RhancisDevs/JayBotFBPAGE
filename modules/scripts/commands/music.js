@@ -43,7 +43,6 @@ module.exports.run = async function ({ event, args }) {
     const link = `https://youtu.be/${video}`;
 
     const ytdlResponse = await axios.get(`https://yt-video-production.up.railway.app/ytdl?url=${link}`);
-    console.log(ytdlResponse.data.audio);
 
     const audioUrl = ytdlResponse.data.audio;
 
@@ -55,26 +54,14 @@ module.exports.run = async function ({ event, args }) {
       return;
     }
 
-    const tempFilePath = path.join("/tmp", "audio.mp3");
 
-    const writer = fs.createWriteStream(tempFilePath);
-    const response = await axios.get(audioUrl, { responseType: 'stream' });
-
-    response.data.pipe(writer);
-
-    writer.on('finish', () => {
-      api.sendAttachment("file", tempFilePath, event.sender.id);
-      fs.unlinkSync(tempFilePath);
-      console.log("Sent Successfully!");
-    });
-
-    writer.on('error', (err) => {
+      api.sendAttachment("url", audioUrl, event.sender.id);
+    
       console.error("[ERROR]", err);
       api.sendMessage(
         "Error: An unexpected error occurred during the file download." ,
         event.sender.id
       );
-    });
   } catch (error) {
     console.error("[ERROR]", error);
     api.sendMessage(

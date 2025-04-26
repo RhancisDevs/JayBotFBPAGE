@@ -43,7 +43,7 @@ module.exports.run = async function ({ event, args }) {
     const link = `https://youtu.be/${video}`;
 
     const ytdlResponse = await axios.get(`https://yt-video-production.up.railway.app/ytdl?url=${link}`);
-    console.log(ytdlResponse.data);
+    console.log(ytdlResponse.data.audio);
 
     const audioUrl = ytdlResponse.data.audio;
 

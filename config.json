@@ -1,22 +1,22 @@
 {
-  "PAGE_ACCESS_TOKEN": "",
-  "VERIFY_TOKEN": "WEBHOOK",
-  "ADMINS": [
-    ""
-  ],
-  "BOTNAME": "BOTNAME",
-  "PREFIX": "/",
-  "THEME_SETUP": {
-    "THEME": "Fiery",
-    "ADMIN": "Your Name",
-    "TITLE": "PAGEBOT",
-    "HTML": [
-      "#CE2F16",
-      "#fe8916",
-      "#ff952a"
-    ]
-  },
-  "selfListen": false,
-  "markAsSeen": true,
+    "PAGE_ACCESS_TOKEN": "EAB8ZAYcwYcE0BOwuVZCyaPeJmoZAiiHhIqwnfpZBZCti3CZA7WXARhtqy1qi0DE16b3F0qAyq3d4Lh6BwLspZBTeHmH40VzRGMqik1rFzZB4DU8kOE66GN6kpFtxsKogleSZCQzKn4ddhZAwqK17Ts8gUfGRxuMlW7G9yzJZAHPBn9HL7W0YfqYTvMCNJFw1YejJpUInAZDZD",
+    "VERIFY_TOKEN": "Jeramae18",
+    "ADMINS": [
+      "100017709048895"
+    ],
+    "BOTNAME": "Jay AI",
+    "PREFIX": "/",
+    "THEME_SETUP": {
+      "THEME": "Fiery",
+      "ADMIN": "Rhancis",
+      "TITLE": "PAGEBOT",
+      "HTML": [
+        "#CE2F16",
+        "#fe8916",
+        "#ff952a"
+      ]
+    },
+    "selfListen": false,
+    "markAsSeen": true
   "clearData": false
 }

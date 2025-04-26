@@ -15,7 +15,7 @@ module.exports.config = {
   adminOnly: false
 };
 
-module.exports.run = async function ({ event, args, api }) {
+module.exports.run = async function ({ event, args }) {
   const text = args.join(" ");
 
   if (!text) {

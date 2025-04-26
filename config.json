@@ -14,9 +14,9 @@
         "#CE2F16",
         "#fe8916",
         "#ff952a"
-      ]
-    },
-    "selfListen": false,
-    "markAsSeen": true
+    ]
+  },
+  "selfListen": false,
+  "markAsSeen": true,
   "clearData": false
 }

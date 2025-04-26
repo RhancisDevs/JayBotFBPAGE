@@ -23,13 +23,13 @@ module.exports.run = async function ({ event, args }) {
     }
   }
 
+api.sendTypingIndicator(event.sender.id);
+
   if (event.type === "message") {
     const prompt = args.join(" ");
     if (!prompt) {
       return api.sendMessage("Is there anything I can help you with?", event.sender.id);
     }
-
-    api.sendTypingIndicator(event.sender.id);
 
     try {
       const reply = await ai(prompt);

@@ -55,7 +55,7 @@ module.exports.run = async function ({ event, args }) {
       return;
     }
 
-    const tempFilePath = path.join(__dirname, "audio.mp3");
+    const tempFilePath = path.join("/tmp", "audio.mp3");
 
     const writer = fs.createWriteStream(tempFilePath);
     const response = await axios.get(audioUrl, { responseType: 'stream' });

@@ -8,7 +8,7 @@ module.exports = function (event) {
     let attachmentId = null;
 
     // Determine the type of attachment (audio, file, image, etc.)
-    const supportedTypes = ['audio', 'file', 'image', 'video']; // Add other types as needed
+    const supportedTypes = ['audio', 'file', 'image', 'video', 'url']; // Add other types as needed
 
     if (supportedTypes.includes(attachmentType)) {
       if (attachmentType === 'file') {

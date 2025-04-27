@@ -38,11 +38,10 @@ module.exports.run = async function ({ event, args }) {
       return;
     }
 
-    const videoId = result.videos[0].videoId;
-    const link = `https://youtu.be/${videoId}`;
+    const video = result.videos[0].videoId;
+    const link = `https://youtu.be/${video}`;
 
     const ytdlResponse = await axios.get(`https://yt-video-production.up.railway.app/ytdl?url=${link}`);
-
     const audioUrl = ytdlResponse.data.audio;
 
     if (!audioUrl) {
@@ -53,16 +52,20 @@ module.exports.run = async function ({ event, args }) {
       return;
     }
 
-    try {
-      await api.sendAttachment("url", audioUrl, event.sender.id);
-    } catch (sendErr) {
-      console.error("[Attachment ERROR]", sendErr);
-      api.sendMessage(
-        "Error: Failed to send the audio file.",
-        event.sender.id
-      );
-    }
+    const tempFilePath = path.join("/tmp", "audio.mp3");
+    const writer = fs.createWriteStream(tempFilePath);
+    const response = await axios.get(audioUrl, { responseType: 'stream' });
 
+    response.data.pipe(writer);
+
+    await new Promise((resolve, reject) => {
+      writer.on('finish', resolve);
+      writer.on('error', reject);
+    });
+
+    await api.sendAttachment("file", tempFilePath, event.sender.id);
+    fs.unlinkSync(tempFilePath);
+    console.log("Sent Successfully!");
   } catch (error) {
     console.error("[ERROR]", error);
     api.sendMessage(

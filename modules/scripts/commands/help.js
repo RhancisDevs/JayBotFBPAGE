@@ -3,7 +3,7 @@ const path = require("path");
 
 module.exports.config = {
   name: "help",
-  author: "Yan Maglinte",
+  author: "Jay Devs",
   version: "1.0",
   category: "Utility",
   description: "Sends a back greeting message and lists all commands and events.",

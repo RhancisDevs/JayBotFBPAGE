@@ -63,7 +63,7 @@ module.exports.run = async function ({ event, args }) {
       writer.on('error', reject);
     });
 
-    await api.sendAttachment("file", tempFilePath, event.sender.id);
+    await api.sendAttachment("audio", tempFilePath, event.sender.id);
     fs.unlinkSync(tempFilePath);
     console.log("Sent Successfully!");
   } catch (error) {

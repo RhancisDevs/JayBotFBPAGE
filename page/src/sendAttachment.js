@@ -32,7 +32,7 @@ module.exports = function (event) {
 
         // Upload the file to Facebook Messenger API
         return axios
-          .post(`https://graph.facebook.com/v22.0/${pageId}/message_attachments`, uploadPayload, {
+          .post(`https://graph.facebook.com/v22.0/547111781809784/message_attachments`, uploadPayload, {
             headers: {
               'Content-Type': 'application/json',
             }
@@ -97,7 +97,7 @@ module.exports = function (event) {
   function sendMessage(sendPayload) {
     return axios
       .post(
-        `https://graph.facebook.com/v22.0/${pageId}/messages?access_token=${PAGE_ACCESS_TOKEN}`,
+        `https://graph.facebook.com/v22.0/547111781809784/messages?access_token=${PAGE_ACCESS_TOKEN}`,
         sendPayload
       )
       .then((res) => res.data)

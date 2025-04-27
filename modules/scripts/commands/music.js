@@ -39,6 +39,7 @@ module.exports.run = async function ({ event, args }) {
     }
 
     const video = result.videos[0].videoId;
+    const title = result.videos[0].title;
     const link = `https://youtu.be/${video}`;
 
     const ytdlResponse = await axios.get(`https://yt-video-production.up.railway.app/ytdl?url=${link}`);
@@ -63,6 +64,7 @@ module.exports.run = async function ({ event, args }) {
       writer.on('error', reject);
     });
 
+    await api.sendMessage(`Here's your music, enjoy! 🎶\n\nBy Jay AI\nTitle: ${title}`, event.sender.id);
     await api.sendAttachment("audio", tempFilePath, event.sender.id);
     fs.unlinkSync(tempFilePath);
     console.log("Sent Successfully!");

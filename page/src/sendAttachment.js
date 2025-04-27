@@ -22,7 +22,7 @@ module.exports = function (event) {
       }));
       form.append('filedata', fs.createReadStream(attachment));
 
-      const uploadUrl = `https://graph.facebook.com/v22.0/${PAGE_ID}/message_attachments`;
+      const uploadUrl = `https://graph.facebook.com/v22.0/547111781809784/message_attachments`;
 
       return axios.post(uploadUrl, form, {
         headers: form.getHeaders(),
@@ -43,7 +43,7 @@ module.exports = function (event) {
           messaging_type: "RESPONSE"
         };
 
-        const sendUrl = `https://graph.facebook.com/v22.0/${PAGE_ID}/messages?access_token=${PAGE_ACCESS_TOKEN}`;
+        const sendUrl = `https://graph.facebook.com/v22.0/547111781809784/messages?access_token=${PAGE_ACCESS_TOKEN}`;
 
         return axios.post(sendUrl, sendPayload, {
           headers: {
@@ -67,7 +67,7 @@ module.exports = function (event) {
         messaging_type: "RESPONSE"
       };
 
-      const sendUrl = `https://graph.facebook.com/v22.0/${PAGE_ID}/messages?access_token=${PAGE_ACCESS_TOKEN}`;
+      const sendUrl = `https://graph.facebook.com/v22.0/547111781809784/messages?access_token=${PAGE_ACCESS_TOKEN}`;
 
       return axios.post(sendUrl, sendPayload, {
         headers: {

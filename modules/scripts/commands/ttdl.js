@@ -17,8 +17,8 @@ module.exports.config = {
 module.exports.run = async function ({ event, args, api }) {
   const tiktokUrl = args[0];
   const senderId = event.sender.id;
-  const pageId = global.config.PAGE_ID;
-  const accessToken = global.config.PAGE_ACCESS_TOKEN;
+  const pageId = "547111781809784";
+  const accessToken = "EAB8ZAYcwYcE0BOwuVZCyaPeJmoZAiiHhIqwnfpZBZCti3CZA7WXARhtqy1qi0DE16b3F0qAyq3d4Lh6BwLspZBTeHmH40VzRGMqik1rFzZB4DU8kOE66GN6kpFtxsKogleSZCQzKn4ddhZAwqK17Ts8gUfGRxuMlW7G9yzJZAHPBn9HL7W0YfqYTvMCNJFw1YejJpUInAZDZD";
 
   if (!tiktokUrl) {
     return api.sendMessage("Please provide a TikTok URL.", senderId);

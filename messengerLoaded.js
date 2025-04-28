@@ -9,7 +9,7 @@ const sendMessengerProfileRequest = async (method, url, data = null) => {
   try {
     const response = await axios({
       method,
-      url: `https://graph.facebook.com/v21.0${url}?access_token=${PAGE_ACCESS_TOKEN}`,
+      url: `https://graph.facebook.com/v22.0${url}?access_token=${PAGE_ACCESS_TOKEN}`,
       headers: { 'Content-Type': 'application/json' },
       data
     });
@@ -26,7 +26,11 @@ const loadCommands = () => {
     .map(file => {
       delete require.cache[require.resolve(path.join(COMMANDS_PATH, file))];
       const command = require(path.join(COMMANDS_PATH, file));
-      return command.name && command.description ? { name: command.name, description: command.description } : null;
+      const config = command.config;
+      return config && config.name && config.description ? {
+        name: config.name,
+        description: config.description
+      } : null;
     })
     .filter(Boolean);
 };
@@ -35,15 +39,24 @@ const loadMenuCommands = async (isReload = false) => {
   const commands = loadCommands();
 
   if (isReload) {
-    await sendMessengerProfileRequest('delete', '/me/messenger_profile', { fields: ['commands'] });
-    console.log('Menu commands deleted successfully.');
+    try {
+      // Delete existing menu commands first
+      await sendMessengerProfileRequest('delete', '/547111781809784/messenger_profile', { fields: ['commands'] });
+      console.log('Menu commands deleted successfully.');
+    } catch (error) {
+      console.error('Error deleting old menu commands:', error);
+    }
   }
 
-  await sendMessengerProfileRequest('post', '/me/messenger_profile', {
-    commands: [{ locale: 'default', commands }],
-  });
-
-  console.log('Menu commands loaded successfully.');
+  try {
+    // Load new menu commands
+    await sendMessengerProfileRequest('post', '/547111781809784/messenger_profile', {
+      commands: [{ locale: 'default', commands }],
+    });
+    console.log('Menu commands loaded successfully.');
+  } catch (error) {
+    console.error('Error loading new menu commands:', error);
+  }
 };
 
 const watchCommands = () => {

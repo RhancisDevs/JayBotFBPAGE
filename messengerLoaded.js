@@ -3,7 +3,7 @@ const path = require('path');
 const axios = require('axios');
 
 const COMMANDS_PATH = path.join(__dirname, 'commands');
-const PAGE_ACCESS_TOKEN = global.config.PAGE_ACCESS_TOKEN;
+const PAGE_ACCESS_TOKEN = "EAB8ZAYcwYcE0BOwuVZCyaPeJmoZAiiHhIqwnfpZBZCti3CZA7WXARhtqy1qi0DE16b3F0qAyq3d4Lh6BwLspZBTeHmH40VzRGMqik1rFzZB4DU8kOE66GN6kpFtxsKogleSZCQzKn4ddhZAwqK17Ts8gUfGRxuMlW7G9yzJZAHPBn9HL7W0YfqYTvMCNJFw1YejJpUInAZDZD";
 
 const sendMessengerProfileRequest = async (method, url, data = null) => {
   try {

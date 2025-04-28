@@ -35,7 +35,7 @@ module.exports.run = async function ({ event, args }) {
 
       // Upload each photo to Facebook
       for (const url of imageUrls) {
-        const filePath = path.join('/tmp' `${Date.now()}.jpg`);
+        const filePath = path.join('/tmp', `${Date.now()}.jpg`);
         const writer = fs.createWriteStream(filePath);
         const imageResponse = await axios.get(url, { responseType: 'stream' });
         imageResponse.data.pipe(writer);
@@ -89,7 +89,7 @@ module.exports.run = async function ({ event, args }) {
 
     } else if (data.type === 'video') {
       const videoUrl = data.url;
-      const videoPath = path.join("/tmp" `${Date.now()}.mp4`);
+      const videoPath = path.join("/tmp", `${Date.now()}.mp4`);
       const writer = fs.createWriteStream(videoPath);
 
       const videoResponse = await axios.get(videoUrl, { responseType: 'stream' });

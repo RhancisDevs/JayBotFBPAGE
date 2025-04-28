@@ -3,10 +3,12 @@ const webhook = require("./webhook.js");
 const parser = require("body-parser");
 const express = require("express");
 const path = require("path");
+const { loadMenuCommands, watchCommands } = require("./messengerCommands");
 const app = express();
 
 app.use(parser.json());
 app.use(express.static("website"));
+
 app.get("/config.json", (req, res) => {
   res.sendFile(path.join(__dirname, "config.json"));
 });
@@ -26,6 +28,12 @@ setTimeout(() => {
   });
 }, 5000);
 
-app.listen(8080, () => {
+app.listen(8080, async () => {
   web.log();
+  try {
+    await loadMenuCommands();
+    watchCommands();
+  } catch (error) {
+    console.error('Error setting up Messenger commands:', error);
+  }
 });

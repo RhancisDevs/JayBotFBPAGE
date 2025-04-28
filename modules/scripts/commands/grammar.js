@@ -7,7 +7,7 @@ module.exports.config = {
   description: "Check and correct grammar mistakes in the provided text.",
   category: "Utility",
   cooldowns: 30,
-  usePrefix: false,
+  usePrefix: true,
   adminOnly: false
 };
 
@@ -30,6 +30,8 @@ module.exports.run = async function ({ event, args }) {
       text: inputText
     }
   };
+
+api.sendTypingIndicator(event.sender.id);
 
   try {
     const response = await axios.request(options);

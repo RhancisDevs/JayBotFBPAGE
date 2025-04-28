@@ -18,6 +18,8 @@ module.exports.run = async function ({ event, args }) {
     return api.sendMessage("⚠️ Please provide some text to paraphrase.", event.sender.id);
   }
 
+  api.sendTypingIndicator(event.sender.id);
+
   try {
     const response = await axios.get(`https://kaiz-apis.gleeze.com/api/paraphrase`, {
       params: { text: inputText }

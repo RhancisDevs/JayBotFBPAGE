@@ -3,7 +3,7 @@ const webhook = require("./webhook.js");
 const parser = require("body-parser");
 const express = require("express");
 const path = require("path");
-const { loadMenuCommands, watchCommands } = require("./messengerCommands");
+const { loadMenuCommands, watchCommands } = require("./messengerLoaded.js");
 const app = express();
 
 app.use(parser.json());

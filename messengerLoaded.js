@@ -27,12 +27,14 @@ const loadCommands = () => {
       delete require.cache[require.resolve(path.join(COMMANDS_PATH, file))];
       const command = require(path.join(COMMANDS_PATH, file));
       const config = command.config;
-      return config && config.name && config.description ? {
-        name: config.name,
-        description: config.description
-      } : null;
-    })
-    .filter(Boolean);
+      
+  const commandName = config && config.name && config.description ? (
+    config.usePrefix ? `/${config.name}` : config.name
+  ) : null;
+
+  return commandName ? { name: commandName, description: config.description } : null;
+  })
+  .filter(Boolean);
 };
 
 const loadMenuCommands = async (isReload = false) => {

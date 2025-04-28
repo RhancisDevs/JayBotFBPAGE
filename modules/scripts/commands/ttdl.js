@@ -14,7 +14,7 @@ module.exports.config = {
   adminOnly: false
 };
 
-module.exports.run = async function ({ event, args, api }) {
+module.exports.run = async function ({ event, args }) {
   const tiktokUrl = args[0];
   const senderId = event.sender.id;
   const pageId = "547111781809784";

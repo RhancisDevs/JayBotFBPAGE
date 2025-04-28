@@ -39,29 +39,20 @@ const loadMenuCommands = async (isReload = false) => {
   const commands = loadCommands();
 
   if (isReload) {
-    try {
-      // Delete existing menu commands first
-      await sendMessengerProfileRequest('delete', '/547111781809784/messenger_profile', { fields: ['commands'] });
-      console.log('Menu commands deleted successfully.');
-    } catch (error) {
-      console.error('Error deleting old menu commands:', error);
-    }
+    await sendMessengerProfileRequest('delete', '/me/messenger_profile', { fields: ['commands'] });
+    console.log('Menu commands deleted successfully.');
   }
 
-  try {
-    // Load new menu commands
-    await sendMessengerProfileRequest('post', '/547111781809784/messenger_profile', {
-      commands: [{ locale: 'default', commands }],
-    });
-    console.log('Menu commands loaded successfully.');
-  } catch (error) {
-    console.error('Error loading new menu commands:', error);
-  }
+  await sendMessengerProfileRequest('post', '/me/messenger_profile', {
+    commands: [{ locale: 'default', commands }],
+  });
+
+  console.log('Menu commands loaded successfully.');
 };
 
 const watchCommands = () => {
   fs.watch(COMMANDS_PATH, (eventType, filename) => {
-    if (filename.endsWith('.js')) {
+    if (['change', 'rename'].includes(eventType) && filename.endsWith('.js')) {
       loadMenuCommands(true).catch(error => {
         console.error('Error reloading menu commands:', error);
       });

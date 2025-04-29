@@ -12,7 +12,7 @@ module.exports.config = {
   cooldown: 5,
 };
 
-module.exports.run = async function ({ event, api }) {
+module.exports.run = async function ({ event }) {
   if (event.type === "message" || (event.postback && event.postback.payload === "HELP_PAYLOAD")) {
     const commandsPath = path.join(__dirname, "../commands");
     const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith(".js"));

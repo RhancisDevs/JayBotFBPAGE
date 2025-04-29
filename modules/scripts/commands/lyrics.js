@@ -1,7 +1,7 @@
 const axios = require('axios');
 
 module.exports.config = {
-  name: "lyrics",
+  name: "Lyrics",
   version: "1.0",
   author: "Jay Devs",
   description: "Search lyrics",

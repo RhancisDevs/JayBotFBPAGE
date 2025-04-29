@@ -1,9 +1,12 @@
 module.exports.config = {
-  name: 'Test',
-  author: 'Jay Devs',
-  version: '1.0',
-  description: 'Public events can be place here. It will keep on listening events.',
-  selfListen: false,
+  name: "Test",
+  author: "Jay Devs",
+  version: "1.0",
+  category: "AI",
+  description: "TRY LANGGFGGGGGGGG!!!!",
+  adminOnly: false,
+  usePrefix: false,
+  cooldown: 10,
 };
 
 module.exports.run = async function({ event }) {

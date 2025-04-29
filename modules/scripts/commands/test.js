@@ -4,7 +4,6 @@ module.exports.config = {
   version: "1.0",
   category: "AI",
   description: "TRY LANGGFGGGGGGGG!!!!",
-  adminOnly: false,
   usePrefix: false,
   cooldown: 10,
 };

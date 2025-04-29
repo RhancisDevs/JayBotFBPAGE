@@ -30,7 +30,7 @@ module.exports.run = async function ({ event }) {
         quickReplies.push({
           content_type: "text",
           title: command.config.name,
-          payload: `COMMAND_${prefix}${command.config.name.toUpperCase()}`
+          payload: `${prefix}${command.config.name}`
         });
       }
     }

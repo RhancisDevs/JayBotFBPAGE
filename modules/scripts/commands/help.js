@@ -6,52 +6,39 @@ module.exports.config = {
   author: "Jay Devs",
   version: "1.0",
   category: "Utility",
-  description: "Sends a back greeting message and lists all commands and events.",
+  description: "Sends a back greeting message and lists all commands.",
   adminOnly: false,
   usePrefix: true,
-  cooldown: 5, // Cooldown time in seconds
+  cooldown: 5,
 };
 
-module.exports.run = function ({ event, args }) {
-  if (event.type === "message" || event.postback.payload === "HELP_PAYLOAD") {
+module.exports.run = async function ({ event, api }) {
+  if (event.type === "message" || (event.postback && event.postback.payload === "HELP_PAYLOAD")) {
     const commandsPath = path.join(__dirname, "../commands");
-    const eventsPath = path.join(__dirname, "../events");
+    const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith(".js"));
 
-    let message = "Here are the available commands and events:\n\n";
+    const quickReplies = [];
 
-    // Load and log command details
-    const commandFiles = fs
-      .readdirSync(commandsPath)
-      .filter((file) => file.endsWith(".js"));
-    message += "Commands:\n";
-    commandFiles.forEach((file) => {
+    for (const file of commandFiles) {
       const command = require(path.join(commandsPath, file));
       if (command.config) {
-        message += `${command.config.usePrefix ? PREFIX : ""}${command.config.name}\n`;
-        message += `Author: ${command.config.author}\n`;
-        message += `Description: ${command.config.description}\n\n`;
-        // message += `Admin Only: ${command.config.adminOnly ? "Yes" : "No"}\n`;
-        // message += `Prefix Required: ${command.config.usePrefix ? "Yes" : "No"}\n\n`;
+        quickReplies.push({
+          content_type: "text",
+          title: command.config.name,
+          payload: `COMMAND_${command.config.name.toUpperCase()}`
+        });
+      }
+    }
+
+    await api.graph({
+      messaging_type: "RESPONSE",
+      recipient: {
+        id: event.sender.id
+      },
+      message: {
+        text: "👇 Tap a command below:",
+        quick_replies: quickReplies.slice(0, 13)
       }
     });
-
-    // Load and log event details
-    const eventFiles = fs
-      .readdirSync(eventsPath)
-      .filter((file) => file.endsWith(".js"));
-    message += "Events:\n";
-    eventFiles.forEach((file) => {
-      const event = require(path.join(eventsPath, file));
-      if (event.config) {
-        message += `- ${event.config.name}\n`;
-        message += `Author: ${event.config.author}\n`;
-        message += `Description: ${event.config.description}\n\n`;
-        // message += `Admin Only: ${event.config.adminOnly ? "Yes" : "No"}\n\n`;
-      }
-    });
-
-    message += "Feel free to use these commands and events as you wish.";
-    // Send the message to the user
-    api.sendMessage(message, event.sender.id);
   }
 };

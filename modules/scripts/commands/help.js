@@ -27,11 +27,11 @@ module.exports.run = async function ({ event }) {
         message += `${prefix}${command.config.name}\n`;
         message += `Author: ${command.config.author}\n`;
         message += `Description: ${command.config.description}\n\n`;
-        quickReplies.push({
-          content_type: "text",
-          title: command.config.name,
-          payload: `${prefix}${command.config.name}`
-        });
+      quickReplies.push({
+        content_type: "text",
+        title: `${prefix}${command.config.name}`,
+        payload: `COMMAND_${prefix}${command.config.name.toUpperCase()}`
+      });
       }
     }
 

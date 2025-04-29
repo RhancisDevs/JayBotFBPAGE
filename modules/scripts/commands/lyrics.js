@@ -8,7 +8,7 @@ module.exports.config = {
   category: "Utility",
   adminOnly: false,
   cooldowns: 30,
-  usePrefix: false
+  usePrefix: true
 };
 
 module.exports.run = async function ({ event, args }) {
@@ -24,7 +24,7 @@ module.exports.run = async function ({ event, args }) {
   api.sendMessage("Searching for lyrics...", event.sender.id).catch(err => {
         console.log(err);
     });
-  const response = await axios.get(`https://jaysapi.netlify.app/.netlify/functions/lyrics?title=${title}`);
+  const response = await axios.get(`https://kaiz-apis.gleeze.com/api/lyrics?title=${title}`);
     var data = response.data;
     var message = `Title: ${data.title} By ${data.artist}\nLyrics: ${data.lyrics}`;
 

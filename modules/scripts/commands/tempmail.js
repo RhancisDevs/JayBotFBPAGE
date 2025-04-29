@@ -1,14 +1,14 @@
 const axios = require('axios');
 
 module.exports.config = {
-  name: "tempmail",
+  name: "Tempmail",
   version: "1.0",
   author: "Jay Devs",
   description: "Temporary email",
   category: "Utility",
   adminOnly: false,
   cooldowns: 30,
-  usePrefix: false
+  usePrefix: true
 };
 
 module.exports.run = async function ({ event, args }) {

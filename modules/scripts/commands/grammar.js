@@ -1,7 +1,7 @@
 const axios = require("axios");
 
 module.exports.config = {
-  name: "grammar",
+  name: "Grammar",
   version: "1.0",
   author: "Jay Devs",
   description: "Check and correct grammar mistakes in the provided text.",

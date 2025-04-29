@@ -4,13 +4,13 @@ const axios = require("axios");
 const ytSearch = require("yt-search");
 
 module.exports.config = {
-  name: "music",
+  name: "Music",
   version: "1.0",
   author: "Jay Devs",
   description: "Play music from YouTube",
   category: "Utility",
   cooldowns: 30,
-  usePrefix: false,
+  usePrefix: true,
   adminOnly: false
 };
 

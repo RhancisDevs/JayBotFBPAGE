@@ -1,7 +1,7 @@
 const axios = require("axios");
 
 module.exports.config = {
-  name: "paraphrase",
+  name: "Paraphrase",
   version: "1.0",
   author: "Jay Devs",
   description: "Paraphrase the provided text.",

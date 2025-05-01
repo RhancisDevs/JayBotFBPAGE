@@ -43,7 +43,6 @@ module.exports.run = async function ({ event, args }) {
     const link = `https://youtu.be/${video}`;
 
     const ytdlResponse = await axios.get(`https://kaiz-apis.gleeze.com/api/mp3yt?url=${link}`);
-    console.log(ytdlResponse.data);
     const audioUrl = ytdlResponse.data.download_url;
 
     if (!audioUrl) {
